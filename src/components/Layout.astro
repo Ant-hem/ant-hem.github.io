@@ -4,11 +4,11 @@ import "../style.css";
 import { sections } from "../posts";
 const {
   title,
-  description = "Antoine Hémery on search engines, databases and software performance.",
+  description = "Antoine Hémery, Principal Software Engineer at Algolia in Paris, writes about search performance, infrastructure, and distributed systems.",
 } = Astro.props;
 const pageTitle = title
   ? title + " · Antoine Hémery"
-  : "Antoine Hémery · Software engineer";
+  : "Antoine Hémery · Principal Software Engineer";
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -18,6 +18,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{pageTitle}</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
     <meta property="og:title" content={pageTitle} />

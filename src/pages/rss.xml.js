@@ -4,7 +4,7 @@ export function GET({ site }) {
   return rss({
     site,
     title: "Antoine Hémery",
-    description: "Search engines, databases and software performance",
+    description: "Search performance, infrastructure, and distributed systems",
     items: posts.map(({ title, description, date, url }) => ({
       title,
       description,

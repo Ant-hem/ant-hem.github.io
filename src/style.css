@@ -128,6 +128,11 @@ time,
 .intro h1 {
   margin: 0.25em 0 0.12em;
 }
+.intro .role {
+  font-size: 1.15rem;
+  font-weight: 550;
+  margin: 1rem 0 0.6rem;
+}
 .intro p {
   font-size: 1.15rem;
   color: var(--muted);
