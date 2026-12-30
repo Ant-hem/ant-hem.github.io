@@ -1,5 +1,3 @@
-# About me
-
 Hi, I’m Antoine Hémery, a Principal Software Engineer at [Algolia](https://www.algolia.com/) based in the Paris area. I work on how our search engine finds and ranks results, and what it takes to keep it fast in production.
 
 I joined Algolia in 2018 to work on the libraries developers use to call our API. A year later, I moved to the other side of that API and started working on the C++ search engine. I became a Staff Engineer in 2022 and a Principal Engineer in April 2026.
@@ -18,13 +16,13 @@ I also led the move to **ARM-based servers** for search workloads. Together with
 
 Why was our search engine doing the same encryption work twice? I wrote about the investigation for Algolia and presented it at Algolia DevCon in 2025.
 
-[Read the article on Algolia](https://www.algolia.com/cms/render/live/en/sites/www/home/blog/engineering/blogentry/unintended-double-encryption.html) · [Watch the talk](https://www.youtube.com/watch?v=XVkd2yVeev0)
+[Read the investigation](/2025/07/07/unintended-double-encryption/) · [Watch the talk](https://www.youtube.com/watch?v=XVkd2yVeev0)
 
 ### Migrating a 5 TB Citus cluster with zero downtime
 
 At Citus Con in 2022, Matthieu Dumont and I shared how we moved Algolia’s analytics database across providers while keeping it available. We covered how we rehearsed the cutover and why some write-heavy jobs took twice as long in the new environment.
 
-[Watch our Citus Con talk](https://www.youtube.com/watch?v=QbojoPywO8g)
+[Read the migration notes](/2022/04/12/citus-migration/) · [Watch our Citus Con talk](https://www.youtube.com/watch?v=QbojoPywO8g)
 
 ## Open source
 
