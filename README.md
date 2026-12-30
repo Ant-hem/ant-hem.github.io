@@ -16,6 +16,11 @@ The About page lives in `blog/about/README.md`. Place static assets in `public/`
 
 ## Deployment
 
-In the repository’s Settings → Pages, select GitHub Actions as the source
-and confirm the custom domain is ahemery.dev. Pushes to the blog branch
-build and publish dist via .github/workflows/pages.yml.
+Keep source on `blog` and generated files on `gh-pages`. In GitHub Settings →
+Pages, select **Deploy from a branch**, choose `gh-pages` and `/ (root)`, and
+confirm the custom domain is `ahemery.dev`.
+
+After committing and pushing your source changes, run `npm run deploy` from
+a clean checkout. The script builds the site and publishes the contents of
+`dist/` with a fast-forward push. It skips unchanged builds. GitHub Pages
+then runs its own publishing job.
