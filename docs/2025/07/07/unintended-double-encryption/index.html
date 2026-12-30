@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>How double encryption slowed down our search engine · Antoine Hémery</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><meta name="description" content="Our disks passed the standard benchmarks. Replaying index updates showed us why Azure search nodes were still waiting on I/O."><link rel="canonical" href="https://ahemery.dev/2025/07/07/unintended-double-encryption/"><meta property="og:title" content="How double encryption slowed down our search engine · Antoine Hémery"><meta property="og:description" content="Our disks passed the standard benchmarks. Replaying index updates showed us why Azure search nodes were still waiting on I/O."><meta property="og:url" content="https://ahemery.dev/2025/07/07/unintended-double-encryption/"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Antoine Hémery"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "";
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/Layout.Cm1bnraT.css"><style>.talks[data-astro-cid-35zmferu]{gap:3rem;display:grid}.compact[data-astro-cid-35zmferu]{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1.6rem}section[data-astro-cid-35zmferu]{min-width:0}.poster[data-astro-cid-35zmferu],section[data-astro-cid-35zmferu] iframe{aspect-ratio:16/9;border-radius:12px;margin-bottom:1rem;display:block;position:relative;overflow:hidden}img[data-astro-cid-35zmferu]{display:block}span[data-astro-cid-35zmferu]{color:#65ecd6;background:#0d121bef;border-radius:50%;place-items:center;width:2.75rem;height:2.75rem;margin:auto;font-size:1.4rem;display:grid;position:absolute;bottom:.65rem;left:.65rem;box-shadow:0 2px 14px #0005}.poster[data-astro-cid-35zmferu]:is(:hover,:focus-visible) span[data-astro-cid-35zmferu]{color:#0d121b;background:#65ecd6}section[data-astro-cid-35zmferu] h2{margin:.4em 0}section[data-astro-cid-35zmferu] h3{font-size:1.25rem;line-height:1.3}p[data-astro-cid-35zmferu]{color:var(--muted)}.external[data-astro-cid-35zmferu]{margin-left:1rem}
+</style></head><body><header><a class="brand" href="/">Antoine Hémery<span>.</span></a><nav><a href="/writing/">Writing</a><a href="/speaking/">Speaking</a><a href="/open-source/">Open source</a><a href="/about/">About</a></nav><button aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></header><main><small>Algolia DevCon · 2025</small><h1>How double encryption slowed down our search engine</h1><article><a href="#recording">Jump to the recording ↓</a><p>The disk benchmarks looked fine. That was the most inconvenient result we could have gotten.</p>
+<p>At Algolia, a search node has to reload an index into memory when the data changes. Some of those files are several gigabytes long. On Azure, our nodes were spending so much time waiting for those reads that we had to add dozens of machines to keep up.</p>
+<p>We had a useful comparison. On AWS, a remote volume kept up with the work. On Azure, a local SSD struggled. Yet when we ran <code>fio</code> against both, each delivered the performance we’d provisioned.</p>
+<h2 id="what-was-the-benchmark-missing">What was the benchmark missing?</h2>
+<p>Think about an index update from the disk’s point of view. One container downloads the new data and writes it in 4 MB chunks. Another container reads from that same disk to load the index. The timing of those two operations matters.</p>
+<p>Our internal test framework could reproduce the slowdown. The next challenge was to give a Microsoft engineer a way to see it without deploying Algolia’s search engine. We reduced the problem to a small workload that mimicked how the two containers shared the disk.</p>
+<h2 id="one-switch-a-very-different-result">One switch, a very different result</h2>
+<p>On the same Azure VM family, we ran that workload with and without Encryption at Host. Here’s what happened to <strong>read latency</strong> in the reproduction.</p>
+<table>
+<thead>
+<tr>
+<th>Host encryption</th>
+<th style="text-align: right">Average</th>
+<th style="text-align: right">99th percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On</td>
+<td style="text-align: right">1.6 s</td>
+<td style="text-align: right">6.3 s</td>
+</tr>
+<tr>
+<td>Off</td>
+<td style="text-align: right">643 ms</td>
+<td style="text-align: right">1.9 s</td>
+</tr>
+</tbody>
+</table>
+<p>Those are disk reads in a test, not customer search response times. The gap was large enough to give us a concrete question for Microsoft. What was happening to each read on its way from the disk to the application?</p>
+<h2 id="the-layer-we-couldnt-see">The layer we couldn’t see</h2>
+<p>Microsoft reproduced the issue. The temporary disks on the VMs we were using already had hardware encryption. Enabling host encryption added a second pass over the same data.</p>
+<p>Once we addressed the duplicate work, we could retire the extra nodes. CPU was once again the resource that limited how much search traffic we could serve.</p>
+<p>The part I’d repeat in another investigation is building the smallest possible reproduction <strong>for the person who can fix the problem</strong>. That person needed a workload they could run on their own machines, change one setting, and immediately see the difference.</p>
+<p><a href="https://www.algolia.com/blog/engineering/unintended-double-encryption">Read my original Algolia article, including the benchmark setup and kernel experiments</a>.</p>
+<section id="recording"><h2>Algolia DevCon · 2025</h2><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/XVkd2yVeev0" title="How double encryption slowed down our search engine" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=XVkd2yVeev0">Watch on YouTube ↗</a></section><p class="tags"><a href="/tag/Search/">#Search</a><a href="/tag/Azure/">#Azure</a><a href="/tag/Performance/">#Performance</a></p><a href="/writing/">← All writing</a></article></main><footer><span>© 2026 Antoine Hémery</span><a href="https://github.com/Ant-hem">GitHub</a><a href="https://www.linkedin.com/in/antoinehemery/">LinkedIn</a><a href="/rss.xml">RSS</a></footer><script type="module">document.querySelector(`button`)?.addEventListener(`click`,()=>{let e=document.documentElement;e.dataset.theme=getComputedStyle(e).colorScheme===`dark`?`light`:`dark`;try{localStorage.theme=e.dataset.theme}catch{}});</script></body></html>

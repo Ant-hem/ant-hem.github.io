@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Clang Static Analyzer (scan-build) Setup · Antoine Hémery</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><meta name="description" content="Catching bugs across function boundaries with Clang’s static analyzer."><link rel="canonical" href="https://ahemery.dev/2020/09/14/clang-static-analyzer/"><meta property="og:title" content="Clang Static Analyzer (scan-build) Setup · Antoine Hémery"><meta property="og:description" content="Catching bugs across function boundaries with Clang’s static analyzer."><meta property="og:url" content="https://ahemery.dev/2020/09/14/clang-static-analyzer/"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Antoine Hémery"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "";
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/Layout.Cm1bnraT.css"><style>.talks[data-astro-cid-35zmferu]{gap:3rem;display:grid}.compact[data-astro-cid-35zmferu]{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1.6rem}section[data-astro-cid-35zmferu]{min-width:0}.poster[data-astro-cid-35zmferu],section[data-astro-cid-35zmferu] iframe{aspect-ratio:16/9;border-radius:12px;margin-bottom:1rem;display:block;position:relative;overflow:hidden}img[data-astro-cid-35zmferu]{display:block}span[data-astro-cid-35zmferu]{color:#65ecd6;background:#0d121bef;border-radius:50%;place-items:center;width:2.75rem;height:2.75rem;margin:auto;font-size:1.4rem;display:grid;position:absolute;bottom:.65rem;left:.65rem;box-shadow:0 2px 14px #0005}.poster[data-astro-cid-35zmferu]:is(:hover,:focus-visible) span[data-astro-cid-35zmferu]{color:#0d121b;background:#65ecd6}section[data-astro-cid-35zmferu] h2{margin:.4em 0}section[data-astro-cid-35zmferu] h3{font-size:1.25rem;line-height:1.3}p[data-astro-cid-35zmferu]{color:var(--muted)}.external[data-astro-cid-35zmferu]{margin-left:1rem}
+</style></head><body><header><a class="brand" href="/">Antoine Hémery<span>.</span></a><nav><a href="/writing/">Writing</a><a href="/speaking/">Speaking</a><a href="/open-source/">Open source</a><a href="/about/">About</a></nav><button aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></header><main><small>Writing · 2020</small><h1>Clang Static Analyzer (scan-build) Setup</h1><article><h2 id="what-is-scan-build">What is scan-build?</h2>
+<p><strong>Clang Static Analyzer</strong> (also known as <code>scan-build</code>) is a source code analysis tool that finds bugs in C, C++, and Objective-C programs. The analyzer is a 100% open source tool and is part of the Clang project. Like the rest of Clang, the analyzer is implemented as a C++ library that can be used by other tools and applications.</p>
+<p>One thing to be aware of is that compiling with <code>scan-build</code> is slower than a standard compilation because it runs <a href="https://clang.llvm.org/docs/analyzer/checkers.html#id27">checkers</a> to analyze the code. <code>scan-build</code> checker’s strength resides in their abilities to perform control flow graph inspection path-based analysis.</p>
+<p>When <code>scan-build</code> has finished analyzing the code, it produces a sweet HTML report. This output is perfect as it shows the path has taken the analyzer to find the bug.</p>
+<p><img src="/img/scan-build.png" alt="Clang Static Analyzer (scan-build) Setup"></p>
+<p><em><a href="https://clang-analyzer.llvm.org/annotations.html">Source</a></em></p>
+<p>Now that you know (almost) everything about <code>scan-build</code>, let’s discover how to use it in our code-base.</p>
+<h2 id="installation">Installation</h2>
+<h3 id="macos">MacOS</h3>
+<p>If one installed LLVM with brew (<code>brew install llvm</code>) scan-build will be located in the bin folder of your LLVM’s install.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">/usr/local/opt/llvm/bin/scan-build</span></span></code></pre>
+<h3 id="linux">Linux</h3>
+<p>Same as MacOS, scan-build should be packed with your LLVM’s install, most likely in <code>usr/local/bin</code>. If one can’t find the binary on their setup, one can directly download the binary on the <a href="https://clang-analyzer.llvm.org/">official website</a>.</p>
+<h3 id="build-from-source">Build From Source</h3>
+<p>If you prefer to directly build the tool from its source, a guide is available <a href="https://clang.llvm.org/get_started.html#build">here</a>.</p>
+<h2 id="scan-build-usage">Scan-Build Usage</h2>
+<p>The analyzer is pretty straight forward to use. It’s a two steps process. We need to first let <strong>CMake</strong> running its magic and then build the project with the help of <strong>scan-build</strong> and <strong>make</strong>.</p>
+<p><em>⚠️  Note: From the documentation, it’s still not clear if Ninja is fully supported by scan-build. However, we can still parallelize the build with make.</em></p>
+<p>From my experience <code>scan-build</code> requires a full rebuild to provide an accurate output, I wrote a simple shell script performing all the necessary steps. Let’s discover how it works.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D">#!/bin/bash</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Optional: I recommend to disable CCache if you are using it.</span></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#E1E4E8"> CCACHE_DISABLE</span><span style="color:#F97583">=</span><span style="color:#79B8FF">1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Clean existing build directly if present.</span></span>
+<span class="line"><span style="color:#6A737D"># A full rebuild is preferable to have a stable output.</span></span>
+<span class="line"><span style="color:#B392F0">rm</span><span style="color:#79B8FF"> -rf</span><span style="color:#9ECBFF"> build</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Running CMake with scan-build</span></span>
+<span class="line"><span style="color:#B392F0">scan-build</span><span style="color:#79B8FF"> --use-cc=clang</span><span style="color:#79B8FF"> --use-c++=clang++</span><span style="color:#9ECBFF"> cmake</span><span style="color:#79B8FF"> -H.</span><span style="color:#79B8FF"> -Bbuild</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Building with Make and scan-build</span></span>
+<span class="line"><span style="color:#6A737D"># -j is here to speed up a little the process by parallelizing it.</span></span>
+<span class="line"><span style="color:#B392F0">scan-build</span><span style="color:#79B8FF"> --use-cc=clang</span><span style="color:#79B8FF"> --use-c++=clang++</span><span style="color:#9ECBFF"> make</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> build</span><span style="color:#79B8FF"> -j2</span></span></code></pre>
+<p>Running those commands will output an HTML report if <code>scan-build</code> finds an error in your project. This report’s output is configurable if you prefer to render a <code>yml</code> or a <code>plist</code> file.</p>
+<p>💡  <em><strong>Tip:</strong></em> Does your project include vendor libraries? Don’t forget to exclude them from the analysis with the <code>--exclude</code> option!</p>
+<p>💡  <em><strong>Tip:</strong></em>  <code>--use-cc [compiler path]</code> arguments are important because scan-build analyzes a project by interposing a “fake compiler” thus we need to tell it the one we normally use. If you are on OSX and using LLVM clang instead of the Apple one, make sure <code>--use-cc</code> and <code>--use-cc++</code> points to the binaries present in <code>/usr/local/opt/llvm/bin/</code>.</p>
+<h3 id="going-further">Going further</h3>
+<p>This article is just an introduction to <code>scan-build</code>! In fact, scan-build offers lots of options and could be customized for your project.</p>
+<ul>
+<li>Looking for more checkers? Have a look at the <a href="https://clang.llvm.org/docs/analyzer/checkers.html#experimental-checkers">Experimental Checkers</a></li>
+<li>Need a custom checkers? <a href="http://clang-analyzer.llvm.org/checker_dev_manual.html">Write your own</a></li>
+<li>Looking for advanced customization for your project? <code>scan-build --help</code></li>
+</ul>
+<h2 id="closing-words">Closing Words</h2>
+<p>Happy bugs squashing!</p>
+<p>If you enjoyed this article feel free to share it and tell me on <a href="https://twitter.com/Antoine_hy">Twitter</a>! See you soon for another article 👋</p>
+<p class="tags"><a href="/tag/C/">#C</a><a href="/tag/C++/">#C++</a><a href="/tag/cpp/">#cpp</a><a href="/tag/static analysis/">#static analysis</a><a href="/tag/scan-build/">#scan-build</a><a href="/tag/clang static analyzer/">#clang static analyzer</a></p><a href="/writing/">← All writing</a></article></main><footer><span>© 2026 Antoine Hémery</span><a href="https://github.com/Ant-hem">GitHub</a><a href="https://www.linkedin.com/in/antoinehemery/">LinkedIn</a><a href="/rss.xml">RSS</a></footer><script type="module">document.querySelector(`button`)?.addEventListener(`click`,()=>{let e=document.documentElement;e.dataset.theme=getComputedStyle(e).colorScheme===`dark`?`light`:`dark`;try{localStorage.theme=e.dataset.theme}catch{}});</script></body></html>

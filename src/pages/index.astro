@@ -1,0 +1,63 @@
+---
+import Layout from "../components/Layout.astro";
+import Talks from "../components/Talks.astro";
+import List from "../components/List.astro";
+import { posts } from "../posts";
+const featured = posts.find((post) => post.featured) ?? posts[0];
+const rest = posts.filter((post) => post !== featured);
+---
+
+<Layout>
+  <section class="intro">
+    <h1>
+      Hi, I’m Antoine<span>.</span>
+    </h1>
+    <div class="role">
+      Principal Software Engineer at <a href="https://www.algolia.com/">Algolia</a>,
+      based in Paris.
+    </div>
+    <p>
+      I build search engines and distributed systems. I write about performance,
+      infrastructure, and the engineering decisions behind running search at scale.
+    </p>
+  </section>
+  <section class="feature">
+    <svg
+      aria-hidden="true"
+      width="360"
+      height="540"
+      viewBox="0 0 360 540"
+      fill="none"
+      stroke="currentColor"
+    >
+      {Array.from({ length: 34 }, (_, i) => (
+        <ellipse
+          cx="180"
+          cy="270"
+          rx={55 + i * 2.9}
+          ry={170 + i * 2}
+          transform={"rotate(" + (i * 2 - 38) + " 180 270)"}
+        />
+      ))}
+    </svg>
+    <small>
+      Featured writing &nbsp; / &nbsp; {featured.event}{" "}
+      {featured.date.slice(0, 4)}
+    </small>
+    <h2>
+      <a href={featured.url}>{featured.title}</a>
+    </h2>
+    <p>{featured.description}</p>
+    <a href={featured.url}>Read the investigation →</a>
+  </section>
+  <div class="bar">
+    <h2>Speaking</h2>
+    <a href="/speaking/">All talks →</a>
+  </div>
+  <Talks compact />
+  <div class="bar">
+    <h2>More writing</h2>
+    <a href="/writing/">All posts →</a>
+  </div>
+  <List items={rest} />
+</Layout>

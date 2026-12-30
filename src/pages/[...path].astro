@@ -1,0 +1,147 @@
+---
+import Layout from "../components/Layout.astro";
+import Talks from "../components/Talks.astro";
+import List from "../components/List.astro";
+import { Content as About } from "../../blog/about/README.md";
+import { posts, sections, tags } from "../posts";
+
+export function getStaticPaths() {
+  return [
+    ...Object.keys(sections).map((path) => ({
+      params: { path },
+      props: { section: path },
+    })),
+    ...tags.map((tag) => ({ params: { path: "tag/" + tag }, props: { tag } })),
+    ...posts.map((post) => ({
+      params: { path: post.url.slice(1, -1) },
+      props: { post },
+    })),
+  ];
+}
+const { post, section, tag } = Astro.props;
+const title = post?.title ?? sections[section] ?? "Tagged “" + tag + "”";
+const Content = post?.Content;
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: new URL("/about/", Astro.site).href,
+  mainEntity: {
+    "@type": "Person",
+    name: "Antoine Hémery",
+    jobTitle: "Principal Software Engineer",
+    worksFor: { "@type": "Organization", name: "Algolia" },
+    sameAs: [
+      "https://www.linkedin.com/in/antoinehemery/",
+      "https://github.com/Ant-hem",
+    ],
+  },
+};
+---
+
+<Layout title={title} description={post?.description}>
+  {post && (
+    <small>
+      {post.event || "Writing"} · {post.date.slice(0, 4)}
+      {post.guest && " · With " + post.guest}
+    </small>
+  )}
+  {section === "about" && (
+    <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+  )}
+  <h1>{title}</h1>
+  {post && (
+    <article>
+      {post.video && <a href="#recording">Jump to the recording ↓</a>}
+      <Content />
+      {post.video && (
+        <section id="recording">
+          <h2>
+            {post.event} · {post.date.slice(0, 4)}
+          </h2>
+          <iframe
+            loading="lazy"
+            src={"https://www.youtube-nocookie.com/embed/" + post.video}
+            title={title}
+            allowfullscreen
+          ></iframe>
+          <a href={"https://www.youtube.com/watch?v=" + post.video}>
+            Watch on YouTube ↗
+          </a>
+        </section>
+      )}
+      <p class="tags">
+        {post.tags.map((name) => (
+          <a href={"/tag/" + name + "/"}>#{name}</a>
+        ))}
+      </p>
+      <a href="/writing/">← All writing</a>
+    </article>
+  )}
+  {section === "about" && (
+    <article>
+      <a class="profile" href="https://www.linkedin.com/in/antoinehemery/">
+        <span class="initials" aria-hidden="true">
+          AH
+        </span>
+        <span>
+          <strong>Antoine Hémery</strong>
+          <br />
+          Principal Software Engineer at Algolia
+        </span>
+        <span class="linkedin">View LinkedIn profile ↗</span>
+      </a>
+      <About />
+    </article>
+  )}
+  {section === "writing" && (
+    <>
+      <p>
+        <a href="/tag/">Browse by tag →</a>
+      </p>
+      <List items={posts} />
+    </>
+  )}
+  {section === "speaking" && <Talks />}
+  {section === "tag" && (
+    <div class="tags">
+      {tags.map((name) => (
+        <a href={"/tag/" + name + "/"}>{name}</a>
+      ))}
+    </div>
+  )}
+  {tag && <List items={posts.filter((p) => p.tags.includes(tag))} />}
+  {section === "open-source" && (
+    <article>
+      <p>
+        My first job at Algolia was making it easier to use the search API from
+        different languages. I rewrote two clients and helped maintain a third.
+      </p>
+      <h2>Algolia API clients</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/algolia/algoliasearch-client-csharp">
+            C# / .NET
+          </a>{" "}
+          · I led the rewrite for version 6.
+        </li>
+        <li>
+          <a href="https://github.com/algolia/algoliasearch-client-java-2">
+            Java
+          </a>{" "}
+          · I rewrote the client for version 3.
+        </li>
+        <li>
+          <a href="https://github.com/algolia/algoliasearch-client-scala">
+            Scala
+          </a>{" "}
+          · I shared maintenance with the team.
+        </li>
+      </ul>
+      <p>
+        I’ve been a member of the{" "}
+        <a href="https://dotnetfoundation.org/">.NET Foundation</a> since 2019.
+      </p>
+      <a href="https://github.com/Ant-hem">More projects on GitHub ↗</a>
+    </article>
+  )}
+</Layout>
