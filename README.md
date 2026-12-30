@@ -1,16 +1,21 @@
-# Ant-Hem's blog
+# Antoine Hémery · [ahemery.dev](https://ahemery.dev)
 
-Based on [vue-press-theme-blog](https://github.com/vuepressjs/vuepress-theme-blog).
+Static Astro site. Use Node.js 24 and npm.
 
-## Development
+- Install dependencies with `npm ci`.
+- Start a local server with `npm run dev`.
+- Run `npm run build` and then `npm run preview` to check the production site.
 
-```bash
-yarn dev
-yarn build
-```
+## Writing
+
+Add a Markdown file in `blog/_posts/` with a title, description, quoted ISO date and tags.
+The filename and date determine the permalink. Keep them stable after publication.
+Add an event name and YouTube ID using the optional `event` and `video` fields
+to include a recording and list the post under Speaking. Use `guest` for a co-speaker.
+The About page lives in `blog/about/README.md`. Place static assets in `public/`.
 
 ## Deployment
 
-```bash
- ./deploy.sh
-```
+In the repository’s Settings → Pages, select GitHub Actions as the source
+and confirm the custom domain is ahemery.dev. Pushes to the blog branch
+build and publish dist via .github/workflows/pages.yml.

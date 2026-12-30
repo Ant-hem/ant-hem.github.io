@@ -1,6 +1,8 @@
 ---
-date: 2020-8-24
-tags: 
+date: "2020-08-24"
+title: My C/C++ Dev Setup with VSCode
+description: Navigating, debugging and building a large C++ codebase with clangd and LLDB.
+tags:
   - C++
   - cpp
   - clangd
@@ -10,7 +12,6 @@ author: Antoine Hémery
 location: Paris, France
 ---
 
-# My C/C++ Dev Setup with VSCode
 
 Lately, I have been working on Algolia's search engine which is a complex C++ code-base. I felt the need of a perfect editor's set up to work efficiently.
 
@@ -22,7 +23,7 @@ This article is here to share with you how I customized my VSCode to have an eff
 
 In my opinion, this is the most important piece to have a perfect editor's setup is the language server. What is used for? It adds features to your text editor like autocomplete, go to definition or documentation on hover for your favorite programming language. More information can be found on the Language Server Protocol (LSP) [official's website](https://microsoft.github.io/language-server-protocol/).
 
-![img](/img/clangd.png)
+![My C/C++ Dev Setup with VSCode](/img/clangd.png)
 *Image taken from the clangd's page.*
 
 ### Which language Server to use for your C/C++ projects?
@@ -93,7 +94,7 @@ We are now all set for the language server! Let's move to the debug tooling.
 
 If like me, you enjoy debugging step by step in your editor, this article will help you! For this, we need to install another extension [CodeLLDB](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb), which is according to me, the more reliable one currently available.
 
-![img](/img/lldb.png)
+![My C/C++ Dev Setup with VSCode](/img/lldb.png)
 *Image taken from the CodeLLDB's page.*
 
 Once we downloaded the extension, we need to tell it where [LLDB](https://lldb.llvm.org/) is located. Let's add in our VSCode's settings, for example, on my OSX setup:
@@ -140,7 +141,7 @@ What are all those parameters about?
 
 Now simply press `⇧⌘B` to show the following picker:
 
-![img](/img/buildtask.png)
+![My C/C++ Dev Setup with VSCode](/img/buildtask.png)
 
 Isn't that cool?
 

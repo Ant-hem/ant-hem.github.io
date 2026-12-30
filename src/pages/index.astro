@@ -1,0 +1,55 @@
+---
+import Layout from "../components/Layout.astro";
+import List from "../components/List.astro";
+import { posts } from "../posts";
+const featured = posts.find((post) => post.featured) ?? posts[0];
+const rest = posts.filter((post) => post !== featured);
+---
+
+<Layout>
+  <section class="intro">
+    <small>Paris, France · Principal Software Engineer</small>
+    <h1>
+      Hi, I’m Antoine<span>.</span>
+    </h1>
+    <p>
+      I build search engines at <a href="https://www.algolia.com/">Algolia</a>.
+      I write about the work behind a fast query, from C++ tooling to the disks
+      that hold our indexes.
+    </p>
+  </section>
+  <section class="feature">
+    <svg
+      aria-hidden="true"
+      width="360"
+      height="540"
+      viewBox="0 0 360 540"
+      fill="none"
+      stroke="currentColor"
+    >
+      {Array.from({ length: 34 }, (_, i) => (
+        <ellipse
+          cx="180"
+          cy="270"
+          rx={55 + i * 2.9}
+          ry={170 + i * 2}
+          transform={"rotate(" + (i * 2 - 38) + " 180 270)"}
+        />
+      ))}
+    </svg>
+    <small>
+      Featured writing &nbsp; / &nbsp; {featured.event}{" "}
+      {featured.date.slice(0, 4)}
+    </small>
+    <h2>
+      <a href={featured.url}>{featured.title}</a>
+    </h2>
+    <p>{featured.description}</p>
+    <a href={featured.url}>Read the investigation →</a>
+  </section>
+  <div class="bar">
+    <h2>More writing</h2>
+    <a href="/writing/">All posts →</a>
+  </div>
+  <List items={rest} />
+</Layout>

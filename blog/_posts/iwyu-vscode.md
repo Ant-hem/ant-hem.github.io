@@ -1,6 +1,8 @@
 ---
-date: 2020-8-31
-tags: 
+date: "2020-08-31"
+title: IWYU VSCode Integration
+description: Finding unnecessary C++ headers with Include What You Use and VS Code tasks.
+tags:
   - C++
   - cpp
   - clangd
@@ -10,7 +12,6 @@ author: Antoine Hémery
 location: Paris, France
 ---
 
-# IWYU VSCode Integration
 
 **Include What You Use** also known as [IWYU](https://github.com/include-what-you-use/include-what-you-use), is an open-source clang-based tool for determining what include statements are needed in C/C++ files. Even if it's [not perfect](https://github.com/include-what-you-use/include-what-you-use#how-to-correct-iwyu-mistakes), it's quite useful to clean headers in a new or a legacy project.
 
@@ -129,7 +130,7 @@ workbench.action.tasks.runTask
 
 For my OSX setup, I have set the shortcut to `⇧⌘T` to stay consistent with the other VSCode shortcuts. When I hit `⇧⌘T` it prompts the following:
 
-![img](/img/iwyu.png)
+![IWYU VSCode Integration](/img/iwyu.png)
 
 Sweet isn't it? You can now clean dusty headers directly from VSCode 😀.
 

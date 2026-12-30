@@ -1,6 +1,8 @@
 ---
-date: 2020-9-14
-tags: 
+date: "2020-09-14"
+title: Clang Static Analyzer (scan-build) Setup
+description: Catching bugs across function boundaries with Clang’s static analyzer.
+tags:
   - C
   - C++
   - cpp
@@ -12,7 +14,6 @@ location: Paris, France
 ---
 
 
-# Clang Static Analyzer (scan-build) Setup
 
 ## What is scan-build?
 
@@ -22,7 +23,7 @@ One thing to be aware of is that compiling with `scan-build` is slower than a st
 
 When `scan-build` has finished analyzing the code, it produces a sweet HTML report. This output is perfect as it shows the path has taken the analyzer to find the bug.
 
-![img](/img/scan-build.png)
+![Clang Static Analyzer (scan-build) Setup](/img/scan-build.png)
 
 *[Source](https://clang-analyzer.llvm.org/annotations.html)*
 

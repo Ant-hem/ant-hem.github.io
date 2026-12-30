@@ -1,11 +1,16 @@
 {
-    "scripts": {
-        "dev": "vuepress dev blog",
-        "build": "vuepress build blog"
-    },
-    "license": "MIT",
-    "devDependencies": {
-        "@vuepress/theme-blog": "^2.0.0",
-        "vuepress": "^1.0.0"
-    }
+  "name": "ahemery.dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/newsreader": "^6.0.3",
+    "@fontsource-variable/public-sans": "^6.0.2",
+    "astro": "^7.5.5"
+  }
 }

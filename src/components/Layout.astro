@@ -1,0 +1,82 @@
+---
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/public-sans";
+import "../style.css";
+import { sections } from "../posts";
+const {
+  title,
+  description = "Antoine Hémery on search engines, databases and software performance.",
+} = Astro.props;
+const pageTitle = title
+  ? title + " · Antoine Hémery"
+  : "Antoine Hémery · Software engineer";
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="/rss.xml"
+      title="Antoine Hémery"
+    />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        Antoine Hémery<span>.</span>
+      </a>
+      <nav>
+        {Object.entries(sections)
+          .filter(([id]) => id !== "tag")
+          .map(([id, label]) => (
+            <a
+              href={"/" + id + "/"}
+              aria-current={
+                Astro.url.pathname === "/" + id + "/" ? "page" : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+      </nav>
+      <button aria-label="Toggle dark mode" title="Toggle dark mode">
+        ◐
+      </button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>© {new Date().getFullYear()} Antoine Hémery</span>
+      <a href="https://github.com/Ant-hem">GitHub</a>
+      <a href="https://www.linkedin.com/in/antoinehemery/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+    <script>
+      document.querySelector("button")?.addEventListener("click", () => {
+        const root = document.documentElement;
+        root.dataset.theme =
+          getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+        try {
+          localStorage.theme = root.dataset.theme;
+        } catch {}
+      });
+    </script>
+  </body>
+</html>
