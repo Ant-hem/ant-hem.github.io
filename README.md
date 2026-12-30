@@ -16,10 +16,6 @@ The About page lives in `blog/about/README.md`. Place static assets in `public/`
 
 ## Deployment
 
-The source and generated site share the `master` branch. In GitHub Settings →
-Pages, select **Deploy from a branch**, choose `master` and `/docs`, and
-confirm the custom domain is `ahemery.dev`.
-
 Commit your source changes locally, then run `npm run deploy` from a clean
 checkout of `master`. The script rebuilds `docs/`, commits changed output,
 and pushes the branch without rewriting history. GitHub Pages handles
