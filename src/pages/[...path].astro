@@ -1,8 +1,9 @@
 ---
 import Layout from "../components/Layout.astro";
+import Talks from "../components/Talks.astro";
 import List from "../components/List.astro";
 import { Content as About } from "../../blog/about/README.md";
-import { posts, sections, talks, tags } from "../posts";
+import { posts, sections, tags } from "../posts";
 
 export function getStaticPaths() {
   return [
@@ -20,6 +21,21 @@ export function getStaticPaths() {
 const { post, section, tag } = Astro.props;
 const title = post?.title ?? sections[section] ?? "Tagged “" + tag + "”";
 const Content = post?.Content;
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: new URL("/about/", Astro.site).href,
+  mainEntity: {
+    "@type": "Person",
+    name: "Antoine Hémery",
+    jobTitle: "Principal Software Engineer",
+    worksFor: { "@type": "Organization", name: "Algolia" },
+    sameAs: [
+      "https://www.linkedin.com/in/antoinehemery/",
+      "https://github.com/Ant-hem",
+    ],
+  },
+};
 ---
 
 <Layout title={title} description={post?.description}>
@@ -28,6 +44,9 @@ const Content = post?.Content;
       {post.event || "Writing"} · {post.date.slice(0, 4)}
       {post.guest && " · With " + post.guest}
     </small>
+  )}
+  {section === "about" && (
+    <script type="application/ld+json" set:html={JSON.stringify(profile)} />
   )}
   <h1>{title}</h1>
   {post && (
@@ -82,7 +101,7 @@ const Content = post?.Content;
       <List items={posts} />
     </>
   )}
-  {section === "speaking" && <List items={talks} speaking />}
+  {section === "speaking" && <Talks />}
   {section === "tag" && (
     <div class="tags">
       {tags.map((name) => (

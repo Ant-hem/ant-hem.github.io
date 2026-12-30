@@ -11,7 +11,7 @@ Static Astro site. Use Node.js 24 and npm.
 Add a Markdown file in `blog/_posts/` with a title, description, quoted ISO date and tags.
 The filename and date determine the permalink. Keep them stable after publication.
 Add an event name and YouTube ID using the optional `event` and `video` fields
-to include a recording and list the post under Speaking. Use `guest` for a co-speaker.
+to include a recording and list the post under Speaking. Save its 16:9 thumbnail as `public/talks/<video-id>.jpg`. Use `guest` for a co-speaker.
 The About page lives in `blog/about/README.md`. Place static assets in `public/`.
 
 ## Deployment

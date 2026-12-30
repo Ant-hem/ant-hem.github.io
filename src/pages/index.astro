@@ -1,5 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
+import Talks from "../components/Talks.astro";
 import List from "../components/List.astro";
 import { posts } from "../posts";
 const featured = posts.find((post) => post.featured) ?? posts[0];
@@ -49,6 +50,11 @@ const rest = posts.filter((post) => post !== featured);
     <p>{featured.description}</p>
     <a href={featured.url}>Read the investigation →</a>
   </section>
+  <div class="bar">
+    <h2>Speaking</h2>
+    <a href="/speaking/">All talks →</a>
+  </div>
+  <Talks compact />
   <div class="bar">
     <h2>More writing</h2>
     <a href="/writing/">All posts →</a>

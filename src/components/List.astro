@@ -1,22 +1,15 @@
 ---
-const { items, speaking = false } = Astro.props;
+const { items } = Astro.props;
 ---
 
 {items.map((post) => (
   <div class="row">
     <time datetime={post.date}>{post.date.slice(0, 4)}</time>
     <div>
-      {speaking && (
-        <small>
-          {post.event}
-          {post.guest && " · With " + post.guest}
-        </small>
-      )}
       <h3>
         <a href={post.url}>{post.title}</a>
       </h3>
       <p>{post.description}</p>
-      {speaking && <a href={post.url + "#recording"}>Watch recording ↗</a>}
     </div>
   </div>
 ))}
