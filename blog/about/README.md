@@ -1,4 +1,4 @@
-Hi, I’m Antoine Hémery, a Principal Software Engineer at [Algolia](https://www.algolia.com/) based in the Paris area. I work on how our search engine finds and ranks results, and what it takes to keep it fast in production.
+I’m based in the Paris area. I work on how our search engine finds and ranks results, and what it takes to keep it fast in production.
 
 I joined Algolia in 2018 to work on the libraries developers use to call our API. A year later, I moved to the other side of that API and started working on the C++ search engine. I became a Staff Engineer in 2022 and a Principal Engineer in April 2026.
 
@@ -29,5 +29,3 @@ At Citus Con in 2022, Matthieu Dumont and I shared how we moved Algolia’s anal
 I rewrote Algolia’s [C#](https://github.com/algolia/algoliasearch-client-csharp) and [Java](https://github.com/algolia/algoliasearch-client-java-2) API clients and helped maintain the [Scala client](https://github.com/algolia/algoliasearch-client-scala). I’ve been a member of the [.NET Foundation](https://dotnetfoundation.org/) since 2019.
 
 You can find more of my work on [GitHub](https://github.com/Ant-hem/), including the [source for this blog](https://github.com/Ant-hem/ant-hem.github.io/).
-
-If you’ve run into a similar performance problem or have a question about a talk, [say hello on LinkedIn](https://www.linkedin.com/in/antoinehemery/).

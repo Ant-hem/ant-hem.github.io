@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "@fontsource-variable/newsreader": "^6.0.3",
     "@fontsource-variable/public-sans": "^6.0.2",
     "astro": "^7.5.5"
   }
