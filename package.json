@@ -5,9 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "predeploy": "test \"$(git branch --show-current)\" = master && test -z \"$(git status --porcelain)\" || { echo 'Switch to master and commit local changes before deploying.'; exit 1; }",
-    "deploy": "astro build --outDir docs && test -s docs/index.html && test \"$(cat docs/CNAME)\" = ahemery.dev && touch docs/.nojekyll && git add -A -- docs && (git diff --cached --quiet -- docs || git commit -m 'Rebuild GitHub Pages site' -- docs) && git push origin HEAD:refs/heads/master"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

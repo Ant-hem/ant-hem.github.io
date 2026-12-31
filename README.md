@@ -16,7 +16,7 @@ The About page lives in `blog/about/README.md`. Place static assets in `public/`
 
 ## Deployment
 
-Commit your source changes locally, then run `npm run deploy` from a clean
-checkout of `master`. The script rebuilds `docs/`, commits changed output,
-and pushes the branch without rewriting history. GitHub Pages handles
-publication. Edit the source files, not the generated files in `docs/`.
+Run `npm run build` to regenerate `docs/`. Review and commit the generated
+files alongside your source changes. GitHub Pages publishes `docs/` when
+you push to `master`. Keep static files such as `CNAME`, `.nojekyll`, and
+`BingSiteAuth.xml` in `public/` so they survive each build.
