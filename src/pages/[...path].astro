@@ -38,7 +38,7 @@ const profile = {
 };
 ---
 
-<Layout title={title} description={post?.description}>
+<Layout post={post} title={title} description={post?.description}>
   {post && (
     <small>
       {post.event || "Writing"} · {post.date.slice(0, 4)}
